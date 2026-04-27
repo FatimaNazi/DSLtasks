@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkerboard Generator</title>
+  <style>
+   
+    body {
+        font-family: Arial, sans-serif;
+    }
+   
+    form {
+      background-color: #f2f2f2;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin-bottom: 10px;
+    }
+    input[type="number"], input[type="color"] {
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      font-size: large;
+      font-style: italic;
+      font-weight: bolder;
+      border-radius: 30px;
+      width: 100px;
+      height: 30px;
+      margin-left: 20px;
+      
+    }
+    button:hover {
+      background-color: white;
+      color:black; 
+      background-color: black;
+      color: yellow;
+      transition: 0.6s;
+    } 
+
+     
+    
+   
+    .board {
+      border-collapse: collapse;
+      border: 2px solid black;
+      margin-top: 20px;
+    }
+    .square {
+      width: 50px; 
+      height: 50px; 
+      border: 1px solid black;
+    }
+    h1{
+        text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Checkerboard Generator</h1>
+  <form id="inputForm">
+    <label for="rows">Number of Rows:</label>
+    <input type="number" id="rows" name="rows" min="1" required><br><br>
+    <label for="columns">Number of Columns:</label>
+    <input type="number" id="columns" name="columns" min="1" required><br><br>
+    <label for="lightColor">Choose Color 1:</label>
+    <input type="color" id="lightColor" name="lightColor" value="#FFFFFF" required><br><br>
+    <label for="darkColor">Choose Color 2:</label>
+    <input type="color" id="darkColor" name="darkColor" value="#000000" required><br><br>
+    <button type="button" onclick="generateCheckerboard()">CLICK</button>
+  </form>
+
+  <div id="checkerboard"></div>
+
+  <script>
+    function generateCheckerboard() {
+      const rows = parseInt(document.getElementById('rows').value);
+      const columns = parseInt(document.getElementById('columns').value);
+      const lightColor = document.getElementById('lightColor').value;
+      const darkColor = document.getElementById('darkColor').value;
+
+      let checkerboardHTML = '<table class="board">';
+      for (let i = 0; i < rows; i++) {
+        checkerboardHTML += '<tr>';
+        for (let j = 0; j < columns; j++) {
+          const color = (i + j) % 2 === 0 ? lightColor : darkColor;
+          checkerboardHTML += '<td class="square" style="background-color:' + color + '"></td>';
+        }
+        checkerboardHTML += '</tr>';
+      }
+      checkerboardHTML += '</table>';
+
+      document.getElementById('checkerboard').innerHTML = checkerboardHTML;
+    }
+  </script>
+</body>
+</html>

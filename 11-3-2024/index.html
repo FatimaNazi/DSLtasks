@@ -1,0 +1,97 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counter Application</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+  }
+  #counter {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+  button {
+    font-size: 18px;
+    margin: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <h1>Counter Application</h1>
+  <div id="counter">0</div>
+  <button id="increment">Increment</button>
+  <button id="decrement">Decrement</button>
+
+  <script>
+    // Get elements
+    const counterDisplay = document.getElementById('counter');
+    const incrementButton = document.getElementById('increment');
+    const decrementButton = document.getElementById('decrement');
+
+    // Initialize counter
+    let counterValue = 0;
+
+    // Update counter display
+    const updateCounterDisplay = () => {
+      counterDisplay.textContent = counterValue;
+    };
+
+    // Increment counter
+    const incrementCounter = () => {
+      counterValue++;
+      updateCounterDisplay();
+    };
+
+    // Decrement counter
+    const decrementCounter = () => {
+      if (counterValue > 0) {
+        counterValue--;
+        updateCounterDisplay();
+      }
+    };
+
+    // Add event listeners
+    incrementButton.addEventListener('click', incrementCounter);
+    decrementButton.addEventListener('click', decrementCounter);
+  </script>
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Counter Application</title>
+</head>
+<body>
+  <h1>Counter Application</h1>
+  <div id="counter">0</div>
+  <button onclick="updateCounter(1)">Increment</button>
+  <button onclick="updateCounter(-1)">Decrement</button>
+
+  <script>
+    // Function to update the counter
+    function updateCounter(change) {
+      // Get the current value of the counter
+      var counterDisplay = document.getElementById('counter');
+      var counterValue = parseInt(counterDisplay.textContent);
+
+      // Update the counter value
+      counterValue += change;
+
+      // Ensure the counter value doesn't go below zero
+      counterValue = Math.max(0, counterValue);
+
+      // Update the display
+      counterDisplay.textContent = counterValue;
+    }
+  </script>
+</body>
+</html>

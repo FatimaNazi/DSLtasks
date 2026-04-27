@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stylish Login Form</title>
+<style>
+    body {
+        background-color: #292929;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .container {
+        width: 300px;
+        padding: 20px;
+        background: linear-gradient(to bottom, #444444, #333333);
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        animation: fadeIn 0.5s ease-in-out;
+    }
+    @keyframes fadeIn {
+        0% { opacity: 0; transform: translateY(-20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+    .input-field {
+        width: calc(100% - 20px);
+        padding: 10px;
+        margin-top: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #666666;
+        border-radius: 4px;
+        box-sizing: border-box;
+        transition: border-color 0.3s;
+        background-color: #555555;
+        color: #dddddd;
+    }
+    .input-field{
+        width: 100%;
+    }
+    .input-field:hover {
+        border-color: #007bff;
+    }
+    .error-message {
+        color: red;
+        margin-top: -10px;
+        margin-bottom: 10px;
+        transition: color 0.3s;
+    }
+    .submit-btn {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    .submit-btn:hover {
+        background-color: #0056b3;
+    }
+    .success-message {
+        color: #28a745;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 10px;
+        animation: slideIn 0.5s ease-in-out;
+    }
+    @keyframes slideIn {
+        0% { opacity: 0; transform: translateY(-20px); }
+        100% { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2 style="text-align: center; color: #dddddd; text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);">Login Form</h2>
+    <form id="loginForm">
+        <label for="email" style="color: #dddddd;">Email:</label>
+        <input type="text" id="email" class="input-field" name="email" required>
+        <div id="emailError" class="error-message"></div>
+
+        <label for="password" style="color: #dddddd;">Password:</label>
+        <input type="password" id="password" class="input-field" name="password" required>
+        <div id="passwordError" class="error-message"></div>
+
+        <button type="submit" class="submit-btn">Login</button>
+        <div id="successMessage" class="success-message"></div>
+    </form>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    validateForm();
+});
+
+function validateForm() {
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+
+    const emailPattern = /\S+@\S+\.\S+/;
+    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    const emailError = document.getElementById('emailError');
+    const passwordError = document.getElementById('passwordError');
+    const successMessage = document.getElementById('successMessage');
+
+    if (!emailPattern.test(email)) {
+        emailError.textContent = 'Please enter a valid email address.';
+    } else {
+        emailError.textContent = '';
+    }
+
+    if (!passwordPattern.test(password)) {
+        passwordError.textContent = 'Please enter a valid password (at least 8 characters, one uppercase, one lowercase, one digit, and one special character).';
+    } else {
+        passwordError.textContent = '';
+    }
+
+    if (emailPattern.test(email) && passwordPattern.test(password)) {
+        successMessage.textContent = 'Login successful';
+        setTimeout(() => {
+            successMessage.textContent = '';
+        }, 2000);
+
+        passwordError.textContent = '';
+    }
+}
+</script>
+</body>
+</html>

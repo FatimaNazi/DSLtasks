@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+   <style>
+    *{
+        font-style: italic;
+    }
+    body {
+        background: linear-gradient(to right, rgb(232, 232, 232), rgb(0, 0, 0));
+    }
+    h1 {
+        text-align: center;
+        margin-top: 30px;
+        text-decoration: 1px double underline black;
+        text-shadow: 2px 2px 8px white;
+        -webkit-text-stroke: 1px rgb(101, 40, 214);
+    }
+    #canvas-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 250px;
+    }
+    canvas {
+        border: 3px double #000000;
+        background-image: radial-gradient(rgb(255, 255, 255), rgb(165, 118, 251));
+        height: 200px;
+    }
+    form {
+        text-align: center;
+        margin-top: 20px;
+    }
+    label {
+        display: block;
+        text-decoration: 1px double underline black;
+        color: white;
+        text-shadow: 2px 2px 8px black;
+    }
+    input[type="text"], select, input[type="color"], button {
+        margin-bottom: 15px;
+        padding: 8px 12px;
+        border: 2px solid #c9c9c9;
+        border-radius: 5px;
+        font-size: 16px;
+        width: 30vh;
+    }
+    #color{
+        width: 80px;
+        height: 30px;
+        padding: 1px;
+    }
+    input[type="text"]:focus, select:focus, input[type="color"]:focus, button:focus {
+        outline: none;
+        border-color: #66afe9;
+    }
+    input[type="text"]:hover, select:hover, input[type="color"]:hover, button:hover{
+        transform: scale(1.1);
+        border: 2px solid black;
+        transition: 0.5s;
+    }
+    button {
+        background-color: #4CAF50;
+        color: white;
+        cursor: pointer;
+        margin-top: 2px;
+    }
+    button:hover {
+        background-color: #45a049;
+        color: black;
+    }
+</style>
+</head>
+<body>
+<h1>Task-13:</h1>
+<form id="drawing-form">
+    <label for="name"><h3>Insert Name:</h3></label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required><br>
+    <label for="font-style"><h3>Select Font Style:</h3></label>
+    <select id="font-style" name="font-style" required>
+        <option value="Arial">Arial</option>
+        <option value="Verdana">Verdana</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Impact">Impact</option>
+        <option value="Comic Sans MS">Comic Sans MS</option>
+        <option value="Georgia">Georgia</option>
+        <option value="Tahoma">Tahoma</option>
+        <option value="Trebuchet MS">Trebuchet MS</option>
+        <option value="Lucida Console">Lucida Console</option>
+    </select><br>
+    <label for="color"><h3>Choose Color:</h3></label>
+    <input type="color" id="color" name="color" value="#000000" required><br>
+    <button type="submit">Draw Name</button>
+</form>
+
+<div id="canvas-container">
+    <canvas id="drawing-canvas" width="400" height="100"></canvas>
+</div>
+
+<script>
+    document.getElementById('drawing-form').addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        const name = document.getElementById('name').value;
+        const selectedFont = document.getElementById('font-style').value;
+        const color = document.getElementById('color').value;
+
+        const canvas = document.getElementById('drawing-canvas');
+        const ctx = canvas.getContext('2d');
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        ctx.font = '50px ' + selectedFont;
+        ctx.fillStyle = color;
+
+        const textWidth = ctx.measureText(name).width;
+        const x = (canvas.width - textWidth) / 2;
+        const y = canvas.height / 1.5;
+
+        ctx.fillText(name, x, y);
+    });
+</script>
+</body>
+</html>

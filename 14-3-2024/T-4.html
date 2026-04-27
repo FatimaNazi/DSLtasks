@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voting Eligibility Checker</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  #container {
+    max-width: 400px;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+  }
+  #container:hover {
+    transform: translateY(-10px);
+  }
+  h1 {
+    color: #ff6b6b;
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  input[type="number"] {
+    width: calc(100% - 40px);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 25px;
+    background-color: #f2f2f2;
+    font-size: 18px;
+    outline: none;
+    transition: background-color 0.3s ease-in-out;
+  }
+  input[type="number"]:focus {
+    background-color: #e0e0e0;
+  }
+  #check-btn {
+    padding: 15px 30px;
+    font-size: 20px;
+    cursor: pointer;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    outline: none;
+    transition: background-color 0.3s ease-in-out;
+  }
+  #check-btn:hover {
+    background-color: #ff5252;
+  }
+  #result {
+    margin-top: 30px;
+    font-size: 20px;
+    color: #4caf50;
+  }
+</style>
+</head>
+<body>
+  <div id="container">
+    <h1>Task-4: Voting Eligibility Checker</h1>
+    <input type="number" id="age-input" placeholder="Enter your age">
+    <br>
+    <button id="check-btn">Check Eligibility</button>
+    <p id="result"></p>
+  </div>
+
+  <script>
+    document.getElementById('check-btn').addEventListener('click', function() {
+      var age = document.getElementById('age-input').value;
+      if (age === '' || isNaN(age)) {
+        document.getElementById('result').textContent = 'Please enter a valid age.';
+      } else if (age < 18) {
+        document.getElementById('result').textContent = 'Sorry, you are not eligible to vote yet.';
+      } else {
+        document.getElementById('result').textContent = 'Congratulations! You are eligible to vote.';
+      }
+    });
+  </script>
+</body>
+</html>

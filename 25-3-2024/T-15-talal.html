@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagonal Circles</title>
+    <style>
+        *{
+            font-family: 'Times New Roman';
+            font-style: italic;
+            text-shadow: 0px 5px 5px rgba(0, 0, 0, 0.582);
+        }
+
+        body{
+            background: linear-gradient(-135deg, rgb(255, 255, 255) 5%, rgb(153, 153, 153) 50% , rgb(209, 209, 209) 110%);
+        }
+  
+        h1 {
+            text-align: center;
+            text-decoration: 1px double underline black;
+            text-shadow: 0px 5px 5px rgba(75, 75, 75, 0.582);
+        }
+  
+        .Container {
+            display: block;
+            margin: 20px auto;
+            width: 100vh;
+            background: linear-gradient(135deg, rgb(218, 218, 218) 10%, rgb(141, 141, 141) 90%);
+            border: 3px double black;
+            border-radius: 8px;
+            box-shadow: 7px 10px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #circleForm {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form-label {
+            font-weight: bold;
+        }
+
+        .input-number {
+            width: 50px;
+            padding: 5px;
+            margin: 0 10px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .input-color {
+            padding: 5px;
+            margin: 0 5px;
+            border: 1px solid #333;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            padding: 10px 20px;
+            background-color: #939393;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #0044ff;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <h1>Task-15 :</h1>
+
+    <div class="Container">
+        <canvas id="myCanvas" width="500" height="500"></canvas>
+    </div>
+
+    <form id="circleForm">
+        <label class="form-label" for="numCircles">Number of Circles:</label>
+        <input class="input-number" type="number" id="numCircles" min="1" value="5" required><br><br>
+
+        <div id="colorPickers">
+            <!-- Color pickers for each circle will be dynamically added here -->
+        </div><br>
+
+        <input class="submit-btn" type="submit" value="Draw Circles">
+    </form>
+
+    <script>
+        // Make circles
+        function drawCircles() {
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+            ctx.clearRect(0, 0, canvas.width, canvas.height); // Clear canvas
+
+            let numCircles = document.getElementById("numCircles").value;
+            let colorPickers = document.querySelectorAll(".input-color");
+            
+            for (let a = 0; a < numCircles; a++) {
+                let color = colorPickers[a].value;
+                ctx.beginPath();
+                ctx.arc(50 + a * 50, 50 + a * 50, 30, 0, 2 * Math.PI);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.closePath();
+            }
+        }
+
+        //Color pickers
+        function addColorPickers() {
+            let numCircles = document.getElementById("numCircles").value;
+            let colorPickersDiv = document.getElementById("colorPickers");
+            colorPickersDiv.innerHTML = "";
+
+            for (let a = 0; a < numCircles; a++) {
+                let colorPicker = document.createElement("input");
+                colorPicker.type = "color";
+                colorPicker.classList.add("input-color");
+                colorPicker.value = "#000000";
+                colorPickersDiv.appendChild(colorPicker);
+
+                let label = document.createElement("label");
+                label.textContent = "Color of" + " Circle " + (a + 1) + ";";
+                label.insertAdjacentHTML('beforeend', '<br>');
+                colorPickersDiv.appendChild(label);
+                colorPickersDiv.appendChild(document.createElement("br"));
+            }
+        }
+
+        //Form submission
+        document.getElementById("circleForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+            drawCircles();
+        });
+
+        // Event listener for input change to dynamically add color pickers
+        document.getElementById("numCircles").addEventListener("input", addColorPickers);
+
+        addColorPickers();
+    </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Random Number Generator</title>
+  <style>
+    * {
+      font-family: sans-serif;
+    }
+
+    body {
+      display: flex;
+      text-align: center;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: white;
+    }
+
+    .container {
+      height: 400px;
+      width: 500px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background-color: rgb(144, 188, 218);
+      border-radius: 40px;
+      box-shadow: 0 0 rgb(from color r g b);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+    }
+
+    button {
+      height: 60px;
+      width: 200px;
+      border-radius: 40px;
+      margin-top: 30px;
+      font-size: large;
+      font-weight: bold;
+    }
+
+    h2 {
+      margin-top: 60px;
+      font-weight: 700;
+    }
+
+    button:hover {
+      cursor: pointer;
+      background-color: rgb(200, 200, 200);
+      transform: scale(1.1);
+    }
+
+    p {
+      height: 4px;
+      font-size: 400%;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h2>TASK-2</h2>
+    <h3>Random Number Generator</h3>
+    <p id="randomNumber"></p>
+    <button onclick="generateRandomNumber()">Generate Random Number</button>
+    <p id="randomNumber"></p>
+  </div>
+  <script>
+    function generateRandomNumber() {
+      var randomNumber = Math.floor(Math.random() * 10) + 1;
+
+      document.getElementById("randomNumber").textContent = " " + randomNumber;
+    }
+  </script>
+</body>
+
+</html>

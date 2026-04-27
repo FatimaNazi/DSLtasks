@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Name Drawing Project</title>
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-size: larger;
+      text-align: center;
+      padding: 20px;
+      background-color: rgba(245, 222, 179, 0.359);
+    }
+    .drawing-container {
+      background-color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0px 15px black;
+      display: inline-block;
+      margin: 80px;
+      
+    }
+
+    canvas {
+      border: 1px solid black;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    button{
+        font-size: 18px;
+        border-radius: 20px;
+
+    }
+  </style>
+</head>
+<body>
+  <div class="drawing-container">
+    <h1>Name Drawing Project</h1>
+    <form id="drawing-form">
+      <label for="name">Name:</label>
+      <input type="text" id="name" required><br>
+      
+      <label for="font-style">Font Style:</label>
+      <select id="font-style">
+        <option value="Arial">Arial</option>
+        <option value="sans-serif">sans-serif</option>
+        <option value="Times New Roman">Times New Roman</option>
+        <option value="Courier New">Courier New</option>
+        <option value="Indie Flower">Indie Flower</option>
+      </select><br>
+      
+      <label for="color">Color:</label>
+      <input type="color" id="color" value="#000000"><br>
+      
+      <button type="button" onclick="drawName()">Draw Name</button>
+    </form>
+    <canvas id="drawing-canvas" width="400" height="200"></canvas>
+  </div>
+
+  <script>
+    function drawName() {
+      var name = document.getElementById('name').value;
+      var fontStyle = document.getElementById('font-style').value;
+      var color = document.getElementById('color').value;
+      var canvas = document.getElementById('drawing-canvas');
+      var canvascontext = canvas.getContext('2d');
+
+      if (!name || !fontStyle || !color) {
+        alert('Fill all the fields!');
+        return;
+      }
+
+      canvascontext.clearRect(0, 0, canvas.width, canvas.height);
+      canvascontext.fillStyle = color;
+      canvascontext.font = '60px ' + fontStyle;
+      canvascontext.textAlign = 'center';
+      canvascontext.textBaseline = 'middle';
+      canvascontext.fillText(name, canvas.width / 2, canvas.height / 2);
+    }
+  </script>
+</body>
+</html>

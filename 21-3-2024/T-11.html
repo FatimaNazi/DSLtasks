@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rainbow Drawing Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    
+    canvas {
+      border: 2px solid #333;
+      margin-bottom: 20px;
+
+    }
+
+    #colorPickers {
+      margin-bottom: 20px;
+    }
+
+    input[type="color"] {
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-right: 10px;
+      position: relative;
+      top: 500px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #buttons {
+      margin-bottom: 20px;
+    }
+
+    .palette-color {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      margin-right: 5px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      position: relative;
+      top: 600px;
+    }
+
+    .palette-color:hover {
+      border-color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Task: 11</h1>
+  <div id="buttons">
+    <button onclick="drawRainbow()">Draw Rainbow</button>
+    <button onclick="clearCanvas()">Clear</button>
+  </div>
+  <canvas id="rainbowCanvas" width="500" height="350"></canvas>
+  <div id="colorPickers">
+    <input type="color" id="color1" value="#FF0000">
+    <input type="color" id="color2" value="#FF7F00">
+    <input type="color" id="color3" value="#FFFF00">
+    <input type="color" id="color4" value="#00FF00">
+    <input type="color" id="color5" value="#0000FF">
+    <input type="color" id="color6" value="#8A2BE2">
+  </div>
+  <script>
+    var rainbowSegments = [];
+
+    function drawRainbow() {
+      var canvas = document.getElementById('rainbowCanvas');
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var colors = [
+        document.getElementById('color1').value,
+        document.getElementById('color2').value,
+        document.getElementById('color3').value,
+        document.getElementById('color4').value,
+        document.getElementById('color5').value,
+        document.getElementById('color6').value
+      ];
+      var x = canvas.width / 2;
+      var y = canvas.height; // Adjusted y coordinate
+      var radius = canvas.height / 2;
+      var angle = Math.PI / 6;
+      var layerHeight = radius / 6; // Thickness of each layer
+
+      for (var i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius - (i * layerHeight), Math.PI, 2 * Math.PI, false);
+        ctx.lineWidth = layerHeight * 2;
+        ctx.strokeStyle = colors[i];
+        ctx.stroke();
+      }
+
+      rainbowSegments.push(canvas.toDataURL());
+    }
+
+    function clearCanvas() {
+      var canvas = document.getElementById('rainbowCanvas');
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      rainbowSegments = [];
+    }
+
+    function setColor(color) {
+      var colorPickers = document.querySelectorAll('input[type="color"]');
+      for (var i = 0; i < colorPickers.length; i++) {
+        colorPickers[i].value = color;
+      }
+    }
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Currency Converter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    form {
+      max-width: 400px;
+      margin: 20px auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #result {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Currency Converter</h2>
+  <form id="converter-form">
+    <div>
+      <label for="amount">Amount:</label>
+      <input type="text" id="amount" name="amount" required>
+    </div>
+    <div>
+      <label for="from-currency">From Currency:</label>
+      <select id="from-currency" name="from-currency">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="GBP">GBP</option>
+        <option value="JPY">JPY</option>
+        <option value="CAD">CAD</option>
+      </select>
+    </div>
+    <div>
+      <label for="to-currency">To Currency:</label>
+      <select id="to-currency" name="to-currency">
+        <option value="USD">USD</option>
+        <option value="EUR">EUR</option>
+        <option value="GBP">GBP</option>
+        <option value="JPY">JPY</option>
+        <option value="CAD">CAD</option>
+      </select>
+    </div>
+    <button type="button" onclick="convert()">Convert</button>
+  </form>
+  <div id="result"></div>
+
+  <script>
+    function convert() {
+      const amount = parseFloat(document.getElementById('amount').value);
+      const fromCurrency = document.getElementById('from-currency').value;
+      const toCurrency = document.getElementById('to-currency').value;
+      const rates = {
+        'USD': { 'EUR': 0.85, 'GBP': 0.73, 'JPY': 111.20, 'CAD': 1.27 },
+        'EUR': { 'USD': 1.18, 'GBP': 0.86, 'JPY': 130.89, 'CAD': 1.48 },
+        'GBP': { 'USD': 1.38, 'EUR': 1.16, 'JPY': 152.22, 'CAD': 1.73 },
+        'JPY': { 'USD': 0.009, 'EUR': 0.008, 'GBP': 0.007, 'CAD': 0.011 },
+        'CAD': { 'USD': 0.79, 'EUR': 0.68, 'GBP': 0.58, 'JPY': 88.11 }
+      };
+      if (isNaN(amount)) {
+        document.getElementById('result').textContent = 'Please enter a valid amount.';
+      } else {
+        const convertedAmount = amount * rates[fromCurrency][toCurrency];
+        document.getElementById('result').textContent = `Converted amount: ${convertedAmount.toFixed(2)} ${toCurrency}`;
+      }
+    }
+  </script>
+</body>
+</html>

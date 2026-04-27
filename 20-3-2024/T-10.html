@@ -1,0 +1,208 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainbow Drawing</title>
+<style>
+    canvas {
+        border: 1px solid #000;
+        display: block;
+        margin: 20px auto;
+    }
+    #colorPickers {
+        text-align: center;
+    }
+    #colorPickers input {
+        margin: 5px;
+    }
+</style>
+</head>
+<body>
+    <canvas id="rainbowCanvas" width="500" height="300"></canvas>
+    <div id="colorPickers">
+        <input type="color" id="color1">
+        <input type="color" id="color2">
+        <input type="color" id="color3">
+        <input type="color" id="color4">
+        <input type="color" id="color5">
+        <input type="color" id="color6">
+        <input type="color" id="color7">
+    </div>
+
+    <script>
+        // Get canvas element and context
+        const canvas = document.getElementById('rainbowCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Get color picker inputs
+        const colorPickers = document.querySelectorAll('#colorPickers input');
+
+        // Function to draw rainbow
+        function drawRainbow() {
+            // Array to store colors
+            const colors = [];
+
+            // Get colors from color pickers
+            colorPickers.forEach(picker => {
+                colors.push(picker.value);
+            });
+
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw rainbow arcs
+            const x = canvas.width / 2;
+            const y = canvas.height / 2;
+            const radius = Math.min(canvas.width, canvas.height) / 2;
+            const startAngle = -Math.PI / 2;
+            const arcLength = Math.PI / (colors.length - 1);
+
+            colors.forEach((color, index) => {
+                ctx.beginPath();
+                ctx.fillStyle = color;
+                ctx.moveTo(x, y);
+                ctx.arc(x, y, radius - index * 20, startAngle + index * arcLength, startAngle + (index + 1) * arcLength);
+                ctx.fill();
+                ctx.closePath();
+            });
+        }
+
+        // Event listener for color picker changes
+        colorPickers.forEach(picker => {
+            picker.addEventListener('change', drawRainbow);
+        });
+
+        // Initial draw
+        drawRainbow();
+    </script>
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rainbow Drawing</title>
+<style>
+    #canvasContainer {
+        text-align: center;
+    }
+    canvas {
+        border: 1px solid black;
+        margin-top: 20px;
+    }
+    #colorPickers {
+        margin-top: 20px;
+    }
+    #colorPickers input {
+        margin: 5px;
+    }
+</style>
+</head>
+<body>
+    <div id="canvasContainer">
+        <canvas id="rainbowCanvas" width="600" height="300"></canvas>
+        <div id="colorPickers">
+            <input type="color" id="color1">
+            <input type="color" id="color2">
+            <input type="color" id="color3">
+            <input type="color" id="color4">
+            <input type="color" id="color5">
+            <input type="color" id="color6">
+            <input type="color" id="color7">
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('rainbowCanvas');
+        const ctx = canvas.getContext('2d');
+        const colorPickers = document.querySelectorAll('#colorPickers input');
+
+        function drawRainbow() {
+            const colors = [];
+            colorPickers.forEach(picker => {
+                colors.push(picker.value);
+            });
+
+            const x = canvas.width / 2;
+            const y = canvas.height / 2;
+            const radius = canvas.height / 2;
+            const angle = Math.PI / (colors.length - 1);
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            colors.forEach((color, index) => {
+                ctx.beginPath();
+                ctx.fillStyle = color;
+                ctx.moveTo(x, y);
+                ctx.arc(x, y, radius, angle * index, angle * (index + 1));
+                ctx.lineTo(x, y);
+                ctx.fill();
+            });
+        }
+
+        colorPickers.forEach(picker => {
+            picker.addEventListener('change', drawRainbow);
+        });
+
+        drawRainbow();
+    </script>
+</body>
+</html>
+ -->
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Rainbow Drawing</title>
+ <style>
+     canvas {
+         border: 1px solid black;
+         display: block;
+         margin: 20px auto;
+     }
+ </style>
+ </head>
+ <body>
+     <canvas id="rainbowCanvas" width="400" height="300"></canvas>
+     <input type="color" id="colorPicker">
+     
+     <script>
+         const canvas = document.getElementById('rainbowCanvas');
+         const ctx = canvas.getContext('2d');
+         const colorPicker = document.getElementById('colorPicker');
+ 
+         function drawRainbow(color) {
+             const x = canvas.width / 2;
+             const y = canvas.height / 2;
+             const radius = Math.min(canvas.width, canvas.height) / 2;
+ 
+             const angleStep = Math.PI / 180; // Angle step in radians
+             const angleDensity = 5; // How close the rainbow color bands are
+ 
+             ctx.clearRect(0, 0, canvas.width, canvas.height);
+ 
+             for (let i = 0; i < 180; i += angleDensity) {
+                 ctx.beginPath();
+                 ctx.moveTo(x, y);
+                 ctx.arc(x, y, radius, i * angleStep, (i + angleDensity) * angleStep);
+                 ctx.closePath();
+                 ctx.fillStyle = i % 2 === 0 ? color : 'white'; // Alternate colors
+                 ctx.fill();
+             }
+         }
+ 
+         colorPicker.addEventListener('change', function() {
+             drawRainbow(colorPicker.value);
+         });
+ 
+         // Initial drawing with default color
+         drawRainbow(colorPicker.value);
+     </script>
+ </body>
+ </html>
+ 

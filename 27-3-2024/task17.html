@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ</title>
+    <style>
+        body{
+            text-align: center;
+        }
+        .faq-question {
+            background-color: #f1f1f1;
+            padding: 15px 20px;
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+        }
+        
+        .faq-question:hover {
+            background-color: #e1e1e1;
+        }
+        .faq-question:focus {
+            background-color: #e1e1e1;
+            outline: none;
+            border: 1px solid rgb(20, 33, 61);
+        }
+        .faq-answer {
+            padding: 15px 20px;
+            display: none;
+           
+        }
+   
+        
+        .faq-answer.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>TASK 17</h1>
+    <h1>Frequently Asked Questions</h1>
+    <div class="faq-accordion">
+        <div class="faq-item">
+            <button class="faq-question">1.What is javascript?</button>
+            <div class="faq-answer">
+                <p>JavaScript is a versatile programming language primarily used for client-side scripting in web browsers, enabling dynamic and interactive web experiences. It enjoys widespread adoption and support across all major web browsers. Additionally, JavaScript can be used for server-side development with platforms like Node.js, and it's complemented by numerous frameworks and libraries, such as React.js and AngularJS, which streamline web development and enhance productivity.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">2.How does it work?</button>
+            <div class="faq-answer">
+                <p>JavaScript works by being interpreted and executed by a web browser's JavaScript engine, allowing it to manipulate the Document Object Model (DOM) to interact with HTML elements and handle user interactions. It can also make asynchronous requests to servers to fetch data and update the webpage dynamically without requiring a full page reload.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">3.what are functions in javascript?</button>
+            <div class="faq-answer">
+                <p>In JavaScript, functions are blocks of reusable code that perform a specific task. They can take input parameters (arguments), execute a set of statements, and optionally return a value. Functions can be defined using the `function` keyword or using arrow function syntax (`=>`). They are fundamental building blocks for structuring and organizing code in JavaScript, enabling modularization, abstraction, and code reuse.</p>
+            </div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">4.Is javascript is a client side or server side language?</button>
+            <div class="faq-answer">
+                <p>JavaScript can be used both as a client-side language, where it runs within the user's web browser, and as a server-side language with platforms like Node.js. On the client side, it manipulates the DOM and creates interactive web experiences, while on the server side, it handles server logic and interacts with databases, offering a unified development environment for full-stack web development.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const faqQuestions = document.querySelectorAll('.faq-question');
+
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', function() {
+                const answer = this.nextElementSibling;
+                faqQuestions.forEach(a => {
+                a.nextElementSibling.classList.remove('active');
+            });
+                answer.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+*{
+    text-shadow: 0px 5px 10px rgba(0, 0, 0, 0.582);
+    font-family: 'Times New Roman';
+}
+body{
+    background: linear-gradient(90deg, rgb(255, 151, 255) 5%, rgb(153, 153, 153) 50% , rgb(110, 110, 248) 110%);
+}
+h1, h2{
+  text-align: center;
+  text-decoration: 1px double underline black;
+  text-shadow: 0px 5px 10px rgba(255, 255, 255, 0.582);
+}
+.container {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  background: linear-gradient(45deg, rgb(91, 195, 255) 10%, rgb(0, 238, 255) 90%);
+  border: 3px double black;
+  border-radius: 8px;
+  box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.1);
+}
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+input[type="text"], textarea, input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 20px;
+  border: 1px solid black;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+input[type="text"]:hover, textarea:hover, input[type="file"]:hover{
+    transform: scale(1.03);
+    transition: 0.5s;
+}
+#imageUpload{
+    border: 1px solid black;
+}
+button {
+  padding: 10px 20px;
+  background-color: #1d3fff;
+  color: rgb(255, 255, 255);
+  border: 1px solid black;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button:hover {
+    transform: scale(1.1);
+    transition: 0.5s;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+}
+.record-container {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+    <h1>Task-14:</h1>
+  <div class="container">
+    <h2>CRUD app with img uploading:</h2>
+    <form id="imageForm">
+      <label for="imageTitle">Image Title:</label>
+      <input type="text" id="imageTitle" name="imageTitle" placeholder="Enter the name or title of your image" required>
+
+      <label for="imageDescription">Image Description:</label>
+      <textarea id="imageDescription" name="imageDescription" placeholder="Enter description or about your image" required></textarea>
+
+      <label for="imageUpload">Upload Image:</label>
+      <input type="file" id="imageUpload" name="imageUpload" accept="image/*" required>
+
+      <button type="submit">Add Image</button>
+    </form>
+
+    <div id="imageGallery"></div>
+  </div>
+
+  <script>
+    if (!sessionStorage.getItem('images')) {
+      sessionStorage.setItem('images', JSON.stringify([]));
+    }
+
+    function displayImages() {
+      var images = JSON.parse(sessionStorage.getItem('images'));
+      var imageGallery = document.getElementById('imageGallery');
+      imageGallery.innerHTML = '';
+
+      images.forEach(function(image, index) {
+        var imageContainer = document.createElement('div');
+        imageContainer.classList.add('record-container');
+        imageContainer.innerHTML = `
+          <h3>${image.title}</h3>
+          <p>${image.description}</p>
+          <img src="${image.src}" alt="${image.title}">
+          <button onclick="editImage(${index})">Edit</button>
+          <button onclick="deleteImage(${index})">Delete</button>
+        `;
+        imageGallery.appendChild(imageContainer);
+      });
+    }
+
+    //insert img
+    document.getElementById('imageForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      var title = document.getElementById('imageTitle').value;
+      var description = document.getElementById('imageDescription').value;
+      var src = URL.createObjectURL(document.getElementById('imageUpload').files[0]);
+      var image = { title: title, description: description, src: src };
+
+      var images = JSON.parse(sessionStorage.getItem('images'));
+      images.push(image);
+      sessionStorage.setItem('images', JSON.stringify(images));
+
+      displayImages();
+      document.getElementById('imageForm').reset();
+    });
+
+    //edit title
+    function editImage(index) {
+      var images = JSON.parse(sessionStorage.getItem('images'));
+      var updatedTitle = prompt('Enter updated title:', images[index].title);
+      if (updatedTitle) {
+        images[index].title = updatedTitle;
+        sessionStorage.setItem('images', JSON.stringify(images));
+        displayImages();
+      }
+    }
+
+    //delete img
+    function deleteImage(index) {
+      var confirmDelete = confirm('Are you sure you want to delete this image?');
+      if (confirmDelete) {
+        var images = JSON.parse(sessionStorage.getItem('images'));
+        images.splice(index, 1);
+        sessionStorage.setItem('images', JSON.stringify(images));
+        displayImages();
+      }
+    }
+
+    displayImages();
+  </script>
+</body>
+</html>

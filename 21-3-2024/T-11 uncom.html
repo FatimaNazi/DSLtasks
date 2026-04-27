@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rainbow Drawing Application</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    
+    canvas {
+      border: 2px solid #333;
+      margin-bottom: 20px;
+    }
+
+    #colorPickers {
+      margin-bottom: 20px;
+    }
+
+    input[type="color"] {
+      margin-right: 10px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #buttons {
+      margin-bottom: 20px;
+    }
+
+    .palette-color {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      margin-right: 5px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .palette-color:hover {
+      border-color: #333;
+    }
+  </style>
+</head>
+<body>
+  <h1>Task - 11:</h1>
+  <canvas id="rainbowCanvas" width="500" height="300"></canvas>
+  <div id="colorPickers">
+    <input type="color" id="color1" value="#FF0000">
+    <input type="color" id="color2" value="#FF7F00">
+    <input type="color" id="color3" value="#FFFF00">
+    <input type="color" id="color4" value="#00FF00">
+    <input type="color" id="color5" value="#0000FF">
+    <input type="color" id="color6" value="#8A2BE2">
+  </div>
+  <div id="buttons">
+    <button onclick="drawRainbow()">Draw Rainbow</button>
+    <button onclick="clearCanvas()">Clear</button>
+  </div>
+  <div id="palette">
+    <div class="palette-color" style="background-color: #FF0000" onclick="setColor('#FF0000')"></div>
+    <div class="palette-color" style="background-color: #FF7F00" onclick="setColor('#FF7F00')"></div>
+    <div class="palette-color" style="background-color: #FFFF00" onclick="setColor('#FFFF00')"></div>
+    <div class="palette-color" style="background-color: #00FF00" onclick="setColor('#00FF00')"></div>
+    <div class="palette-color" style="background-color: #0000FF" onclick="setColor('#0000FF')"></div>
+    <div class="palette-color" style="background-color: #8A2BE2" onclick="setColor('#8A2BE2')"></div>
+  </div>
+  <script>
+    var rainbowSegments = [];
+
+    function drawRainbow() {
+      var canvas = document.getElementById('rainbowCanvas');
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      var colors = [
+        document.getElementById('color1').value,
+        document.getElementById('color2').value,
+        document.getElementById('color3').value,
+        document.getElementById('color4').value,
+        document.getElementById('color5').value,
+        document.getElementById('color6').value
+      ];
+      var x = canvas.width / 2;
+      var y = canvas.height;
+      var radius = canvas.height / 2;
+      var startAngle = 0;
+      var endAngle = Math.PI / 3;
+
+      for (var i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, startAngle, endAngle, false);
+        ctx.lineWidth = 30;
+        ctx.strokeStyle = colors[i];
+        ctx.stroke();
+        startAngle = endAngle;
+        endAngle += Math.PI / 3;
+      }
+
+      rainbowSegments.push(canvas.toDataURL());
+    }
+
+    function clearCanvas() {
+      var canvas = document.getElementById('rainbowCanvas');
+      var ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      rainbowSegments = [];
+    }
+
+    function setColor(color) {
+      var colorPickers = document.querySelectorAll('input[type="color"]');
+      for (var i = 0; i < colorPickers.length; i++) {
+        colorPickers[i].value = color;
+      }
+    }
+  </script>
+</body>
+</html>

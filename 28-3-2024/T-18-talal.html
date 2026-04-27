@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <style>
+      body{
+        background: linear-gradient(90deg, rgb(255, 151, 255) 5%, rgb(153, 153, 153) 50% , rgb(110, 110, 248) 110%);
+      }
+
+      #countdown-container {
+        background-color: rgb(226, 222, 222);
+        padding: 30px;
+        border-radius: 6px;
+        text-align: center;
+        max-width: 500px;
+        margin: auto;
+        margin-top: 7vh;
+        box-shadow: 15px 15px 5px rgba(0, 0, 0, 0.25);
+      }
+    
+      h1 {
+        text-align: center;
+            text-decoration: 1px double underline black;
+            text-shadow: 0px 5px 5px rgba(75, 75, 75, 0.582);
+      }
+      #countdown-container p{
+        font-style: italic;
+        font-size: large;
+      }
+    
+      #timer {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #5b5b5b;
+        margin-bottom: 2rem;
+        text-align: center;
+        margin-top: 7vh;
+      }
+
+      p:hover, inout:hover{
+        transform: scale(1.1);
+        transition: 0.5s;
+      }
+    
+      #input-days, #input-hours, #input-minutes, #input-seconds {
+        margin: 0 5px;
+        width: 45px;
+        padding: 5px;
+        font-size: 1rem;
+        border-radius: 4px;
+        border: none;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+      }
+      #input-days:hover, #input-hours:hover, #input-minutes:hover, #input-seconds:hover{
+        transform: scale(1.03);
+        transition: 0.5s;
+    }
+    
+      button {
+        margin-top: 10px;
+        padding: 5px 17px;
+        border: 1px solid black;
+        border-radius: 4px;
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+      }
+    
+      button:hover {
+        background-color: #000000;
+        color: white;
+      }
+    
+      audio {
+        display: none;
+      }
+    
+    </style>
+</head>
+<body>
+    <div id="countdown-container">
+    <h1>Task-18: Countdown Timer</h1><br>
+    <div>
+        <label><p>Days: <input id="days" type="number" value="0" min="0" max="31"></label>
+    </div>
+    <div>
+        <label><p>Hours: <input id="hours" type="number" value="0" min="0" max="23"></label>
+    </div>
+    <div>
+        <label><p>Minutes: <input id="minutes" type="number" value="0" min="0" max="59"></label>
+    </div>
+    <div>
+        <label><p>Seconds: <input id="seconds" type="number" value="0" min="0" max="59"></label>
+    </div><br>
+    <button id="start">Start</button>
+
+    <audio id="beep" src="sound/beep-04.mp3" preload="auto"></audio>
+</div>
+
+<div id="timer"></div>
+
+<script>
+  document.getElementById("start").addEventListener("click", function () {
+      var days = +document.getElementById("days").value;
+      var hours = +document.getElementById("hours").value;
+      var minutes = +document.getElementById("minutes").value;
+      var seconds = +document.getElementById("seconds").value;
+      var totalTimeSeconds = (days * 86400) + (hours * 3600) + (minutes * 60) + seconds;
+
+      if (totalTimeSeconds <= 0) {
+          document.getElementById("timer").textContent = "Please input a value greater than 0";
+          return;
+      }
+
+      var timeLeft = totalTimeSeconds;
+      var countDown = function () {
+          if (timeLeft <= 0) {
+              clearInterval(intervalId);
+              var audio = document.getElementById("beep");
+              audio.play();
+              setTimeout(function() {
+                  window.alert("Countdown Timer Complete!");
+              }, 100);
+              return;
+          }
+
+          timeLeft -= 1;
+
+          var minutes = Math.floor(timeLeft / 60);
+          var seconds = Math.floor(timeLeft % 60);
+
+          document.getElementById("timer").textContent =
+              `Days: ${Math.floor(minutes / 1440)}
+              Hours: ${minutes % 1440 >= 60 ? Math.floor(minutes % 1440 / 60) : "00"}
+              Minutes: ${minutes % 60 >= 10 ? minutes % 60 : "0" + minutes % 60}
+              Seconds: ${seconds >= 10 ? seconds : "0" + seconds}`;
+      }
+      var intervalId = setInterval(countDown, 1000);
+  });
+</script>
+</body>
+</html>

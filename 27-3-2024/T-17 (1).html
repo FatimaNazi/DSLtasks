@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordians with JS</title>
+</head>
+<style>
+    h1{
+        text-align: center;
+        text-decoration: 1px double underline black;
+        text-shadow: 0px 5px 5px rgba(75, 75, 75, 0.582);
+    }
+    .container{
+        font-style: italic;
+        max-width: 800px;
+        margin: 20px auto;
+        padding: 20px;
+        background: linear-gradient(45deg, rgb(0, 0, 255), rgb(204, 203, 203));
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    .faq-item {
+        border: 1px solid #aaa;
+        border-radius: 4px;
+        margin-bottom: 10px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: box-shadow 0.3s ease;
+    }
+    .faq-item:hover{
+        transition: 0.3s;
+        text-shadow: 2px 5px 5px rgba(0, 0, 0, 0.582);
+        border: 1px solid black;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .faq-header {
+        background-color: #eee;
+        padding: 10px;
+        cursor: pointer;
+        padding: 15px;
+        font-size: 18px;
+        color: #333;
+    }
+    .faq-header:hover{
+        background-color: #d2d2d2;
+        transition: 0.2s;
+        font-weight: bold;
+    }
+    .faq-content {
+        display: none;
+        padding: 10px;
+        transition: max-height 0.5s ease-in-out;
+        overflow: hidden;
+        padding: 15px;
+        background-color: #ffffff;
+    }
+    
+    .faq-item.active .faq-content {
+        display: block;
+    }
+</style>
+</head>
+<body>
+    <h1>Task-17: Accordians with JS:</h1>
+<div class="container">
+    <div class="faq-item">
+      <div class="faq-header">Question 1:</div>
+         <div class="faq-content">
+        Answer to Question 1
+    </div>
+</div>
+
+<div class="faq-item">
+    <div class="faq-header">Question 2:</div>
+     <div class="faq-content">
+        Answer to Question 2
+     </div>
+</div>
+
+<div class="faq-item">
+    <div class="faq-header">Question 3:</div>
+        <div class="faq-content">
+       Answer to Question 3
+    </div>
+</div>
+
+<div class="faq-item">
+    <div class="faq-header">Question 4:</div>
+        <div class="faq-content">
+       Answer to Question 4
+    </div>
+</div>
+
+<div class="faq-item">
+    <div class="faq-header">Question 5:</div>
+        <div class="faq-content">
+       Answer to Question 5
+    </div>
+</div>
+
+<div class="faq-item">
+    <div class="faq-header">Question 6:</div>
+        <div class="faq-content">
+       Answer to Question 6
+    </div>
+</div>
+
+<div class="faq-item">
+    <div class="faq-header">Question 7:</div>
+        <div class="faq-content">
+       Answer to Question 7
+    </div>
+</div>
+</div>
+
+<script>
+
+document.addEventListener('DOMContentLoaded', function() {
+    var faqHeaders = document.querySelectorAll('.faq-header');
+
+    faqHeaders.forEach(header => {
+        header.addEventListener('click', function() {
+            var parent = this.parentNode;
+            var isActive = parent.classList.contains('active');
+
+            closeAllAccordions();
+
+            if (!isActive) {
+                parent.classList.add('active');
+            }
+        });
+    });
+
+    function closeAllAccordions() {
+        var allItems = document.querySelectorAll('.faq-item');
+
+        allItems.forEach(item => {
+            item.classList.remove('active');
+        });
+    }
+});
+</script>
+
+</body>
+</html>
